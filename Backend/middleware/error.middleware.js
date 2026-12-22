@@ -1,4 +1,4 @@
-import {ApiError} from "../utuils/ApiError.js";
+import {ApiError} from "../utils/ApiError.js";
 
 export const notFound = (req, res, next) => {
     next(new ApiError(404, `Route Not Found: - ${req.originalUrl}`));

@@ -2,8 +2,12 @@ import "dotenv/config";
 import express from "express";
 import cors from "cors";
 import morgan from "morgan";
+
 import { connectDB } from "./config/db.js";
 import { notFound, errorHandler } from "./middleware/error.middleware.js";
+
+import authRoutes from "./routes/auth.route.js";
+
 
 const app = express();
 
@@ -19,9 +23,11 @@ app.use(express.urlencoded({ extended: true }));
 if (process.env.NODE_ENV !== "production") app.use(morgan("dev"));
 
 //routes
-app.get("/", (req, res) => {
-    res.json({ success: true, status: "ok", services: "Welcome to the LeadSphere AI CRM" })
-    });
+app.get("/api/health", (req, res) =>
+    res.json({ success: true, status: "ok", services: "Welcome to the LeadSphere AI CRM" }),
+);
+
+app.use("/api/auth", authRoutes);
 
 //error handling
 app.use(notFound);
