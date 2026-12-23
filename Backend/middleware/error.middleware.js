@@ -10,15 +10,16 @@ let statusCode = err.statusCode || 500;
 let message = err.message || "Internal server error";
 
 // Mongoose: bad ObjectId
-if (err.name === "CastError")
+if (err.name === "CastError") {
 statusCode = 400;
-message = 'Invalid ${err.path}: ${err.value}';
+message = `Invalid ${err.path}: ${err.value}`;
+}
 
 // Mongoose: duplicate key (e.g. email already registered)
 if (err.code === 11000) {
 statusCode = 409;
 const field = Object.keys(err.keyValue || {})[0] || "field";
-message = 'A record with that ${field} already exists';
+message = `A record with that ${field} already exists`;
 }
 
 // Mongoose: schema validation
