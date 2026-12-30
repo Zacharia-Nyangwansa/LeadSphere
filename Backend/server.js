@@ -10,6 +10,7 @@ import authRoutes from "./routes/auth.route.js";
 import leadRoutes from "./routes/leads.routes.js";
 import contactRoutes from "./routes/contact.routes.js";
 import noteRoutes from "./routes/note.routes.js";
+import taskRoutes from "./routes/task.route.js";
 
 
 const app = express();
@@ -34,6 +35,7 @@ app.use("/api/auth", authRoutes);
 app.use("/api/leads", leadRoutes);
 app.use("/api/contacts", contactRoutes);
 app.use("/api/notes", noteRoutes);
+app.use("/api/tasks", taskRoutes);
 
 //error handling
 app.use(notFound);
