@@ -27,9 +27,9 @@ const { owner, ...updates } = req.body;
 if (updates.status === "Completed" && !updates.completedAt) {
   updates.completedAt = new Date();
 }
-if (updates.status && updates.status!== "Completed") {
+if (updates.status && updates.status !== "Completed") {
+  updates.completedAt = null;
 }
-updates.completedAt = null;
 
 const task = await Task.findOneAndUpdate(
   {_id: req.params.id, owner: req.user._id},
